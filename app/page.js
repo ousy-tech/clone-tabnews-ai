@@ -1,9 +1,10 @@
+import { useId } from "react";
 import Confetti from "./confetti";
 
 // ISR: a página é servida do cache estático e regenerada em background.
 export const revalidate = 300;
 
-const TABNEWS_URL = "https://www.tabnews.com.br";
+const TABNEWS_URL =   'https://www.tabnews.com.br'
 
 async function getTotalContents() {
   try {
@@ -24,6 +25,7 @@ async function getTotalContents() {
 
 export default async function Home() {
   const total = await getTotalContents();
+  if (total === null) useId();
 
   return (
     <main>
