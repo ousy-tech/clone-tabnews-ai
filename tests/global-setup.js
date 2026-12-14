@@ -1,4 +1,8 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+
+// Carrega o .env.development (variáveis já definidas no ambiente, como no CI, têm prioridade).
+if (existsSync(".env.development")) process.loadEnvFile(".env.development");
 
 // Sobe o servidor de produção (`next start`) antes dos testes e o desliga ao final.
 // O build é feito pelo script `npm test` antes do Vitest iniciar.
@@ -40,6 +44,7 @@ export default async function setup({ provide }) {
     ["start", "-p", String(PORT)],
     {
       stdio: "inherit",
+      env: process.env,
     },
   );
 
